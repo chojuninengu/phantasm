@@ -13,7 +13,7 @@ Frankenstein (cross-eligible: Costume Contest, Best Startup Project)
 
 ## Inspiration
 
-Every software engineer has encountered a "Haunted Codebase" -  that critical legacy repository where the original creators left years ago, documentation has decayed, and developers are terrified to touch key modules because nobody knows what will break. Traditional static analysis tools only scan syntax in isolation; they lack historical memory, author context, and architectural intent. We wanted to build a tool that treats codebase archaeology as a first-class engineering discipline, and that made the Kiro spec-driven agentic workflow the perfect foundation.
+Every software engineer has encountered a "Haunted Codebase" -  that critical legacy repository where the original creators left years ago, documentation has decayed, and developers are terrified to touch key modules because nobody knows what will break. Traditional static analysis tools only scan syntax in isolation; they lack historical memory, author context, and architectural intent. I built PHANTASM as a solo developer to treat codebase archaeology as a first-class engineering discipline, making Kiro's spec-driven agentic workflow the core foundation.
 
 ---
 
