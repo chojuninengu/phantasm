@@ -3,6 +3,7 @@
 > **Kiroween 2026 Submission** | Category: **Frankenstein** (Cross-eligible: Costume Contest & Best Startup)  
 > **Architect**: Ju-Nine  
 > **Status**: Production Ready &bull; Spec-Driven by Kiro  
+> **Demo Video**: [Watch 2-Minute Walkthrough on YouTube](https://youtu.be/IodhloC_quk)  
 
 ---
 
