@@ -1,101 +1,100 @@
 # OBS Studio Recording Script: PHANTASM Demo Video
 
-**Target Video Length**: 2 minutes 30 seconds (within the 3-minute limit)  
 **Presenter**: Ju-Nine  
-**Setup**: OBS Studio -  Browser window (localhost:3000) full screen + microphone
+**Target Video Length**: Under 2 minutes 15 seconds (Limit is 3 minutes)  
+**Setup**: OBS Studio - Full screen browser (`http://localhost:3000`) + clear microphone  
 
 ---
 
-## Act 1: The Hook (0:00 - 0:30)
-
-**OBS Scene**: Camera or title slide -  *"The Nightmare of Haunted Codebases"*
-
-> "Hi everyone, I am Ju-Nine, and today I want to talk about something every engineering team dreads: the Haunted Codebase.
-> Senior architects leave. Legacy systems pile up. Developers become terrified to touch critical modules because nobody knows what will break.
-> Static linters only see syntax. They cannot see who wrote it, when it was last touched, or whether anyone still calls it.
-> To fix this, I built PHANTASM."
+## Why This Script Is Easy To Say
+- Short sentences.
+- Normal everyday words (no hard tongue-twisters).
+- Follows the exact steps you click on screen.
 
 ---
 
-## Act 2: The 3D Forensic Canvas (0:30 - 1:10)
+## Complete Spoken Script (Word-for-Word)
 
-**OBS Scene**: Browser on `localhost:3000` -  full screen, graph auto-rotating
-
-> "Here is PHANTASM running live against a demo architectural graph with 10 nodes.
-> Instead of guessing, PHANTASM fuses two data sources: static AST symbol trees, and Git commit history.
-> Healthy services glow emerald green. Decaying modules with ghost authors pulse amber. And drifting on the outer ring, in red, are zombie modules -  abandoned code with zero inbound callers."
-
-**What to do**:
-- Let the graph auto-rotate for a few seconds so judges see the 3D depth
-- Hover over `OldPaymentProcessor.js` -  the tooltip will pop up showing health: 22% with a red health bar
-- Hover over `APIGateway.ts` -  health 97%, full green bar
-
-> "I can hover any node for a quick forensic snapshot -  health score, last commit, author."
-
-**What to do**:
-- Click and drag to orbit the constellation manually
-- Then click the **Zombie Only** filter pill in the top-right HUD
-
-> "Filtering to zombie-only view isolates the abandoned clusters from the healthy core -  instantly visible for a code review or sprint planning session."
+### Step 1: The Intro (0:00 - 0:25)
+**Screen**: Browser window open to `http://localhost:3000`. The 3D graph is spinning slowly.  
+**What to say**:
+> "Hello everyone! I am Ju-Nine, and this is **PHANTASM**.
+> 
+> As codebases grow, developers leave, and old code gets forgotten. Teams become afraid to touch critical parts of their software because nobody knows what will break.
+> 
+> We call these abandoned pieces 'zombie modules'.
+> 
+> I built PHANTASM to find that dead code and bring it back to life."
 
 ---
 
-## Act 3: The Seance Swarm in Action (1:10 - 1:55)
+### Step 2: The 3D Map (0:25 - 0:55)
+**Action on screen**: 
+1. Move the mouse to hover over `APIGateway.ts` (green tooltip pops up).
+2. Hover over `OldPaymentProcessor.js` (red tooltip pops up).
+3. Click and drag the mouse slightly to rotate the 3D graph.
+4. Click the **Zombie Only** button in the top right.
 
-**OBS Scene**: Click on `OldPaymentProcessor.js` -  inspector panel slides in from the right
-
-> "When I select this legacy payment processor, the inspector opens its full forensic dossier.
-> Written 410 days ago by David Vance -  a departed engineer. Health score 22. Zero inbound callers.
-> I will now summon the Seance Swarm."
-
-**What to do**: Click the green **Summon Seance Swarm** button
-
-> "Watch the live reasoning stream. The Historian Agent mines the Git DAG and flags the ghost author.
-> The Cryptographer maps 52 AST symbol boundaries.
-> The Mortician confirms zombie status -  zero inbound callers, isolated subgraph.
-> And the Suture Engine executes a Kiro Spec wave: Wave 1 extracts interfaces, Wave 2 generates a Vitest suite at 94% branch coverage, Wave 3 opens a pull request branch."
-
-**Wait for the green "PR Branch Ready" panel to appear.**
-
-> "In under 30 seconds, a haunted module has a resurrection PR ready for review."
-
----
-
-## Act 4: Kiro-Native Architecture (1:55 - 2:25)
-
-**OBS Scene**: Quick switch to Kiro / VS Code showing `.kiro/` directory tree
-
-> "Everything in PHANTASM is built natively on Kiro's spec-driven architecture.
-> `.kiro/specs/zombie_resurrection/` defines the 3-wave task dependency graph.
-> `.kiro/steering/` locks architectural conventions so agents never drift.
-> `.kiro/hooks/` runs pre-AST guard validation -  blocking any mutation that introduces syntax regressions.
-> The entire engineering history is documented in four numbered ADRs."
+**What to say**:
+> "Right here on the screen is our 3D codebase map.
+> 
+> The **green** dots are healthy services that are working great.
+> 
+> The **yellow** dots are older code that needs attention.
+> 
+> And out here in **red** are our zombie modules - code that was abandoned with zero active callers.
+> 
+> I can spin the whole map in 3D, and with one click on 'Zombie Only', I can isolate just the broken code."
 
 ---
 
-## Act 5: Close (2:25 - 2:30)
+### Step 3: Resurrecting the Dead Code (0:55 - 1:35)
+**Action on screen**:
+1. Click the red node: `OldPaymentProcessor.js`. (The side panel slides out from the right).
+2. Point out the low score (22%) and the author.
+3. Click the green button: **Summon Seance Swarm**.
+4. Watch the logs stream for 5 seconds until the green **PR Branch Ready** box appears.
 
-> "PHANTASM is fully open-source, deployable for zero dollars, and built to give every zombie module a second life.
-> Thank you -  and happy Kiroween. 👻"
+**What to say**:
+> "Let us inspect this red module: Old Payment Processor.
+> 
+> The inspector shows us everything: written over 400 days ago by an engineer who left the company, with a health score of only 22 percent.
+> 
+> Now, watch this. I click **Summon Seance Swarm**.
+> 
+> Our AI agents go to work immediately. They trace the git history, map the code functions, write new unit tests, and verify everything with zero breaking changes.
+> 
+> And just like that, we have a brand new pull request branch ready to merge."
 
 ---
 
-## Checklist Before Recording
-- [ ] `npm run dev` running in `apps/web` -  confirm at localhost:3000
-- [ ] Browser zoom at 100%, full screen, no extensions visible
-- [ ] Microphone tested -  no background noise
-- [ ] OBS scene set to 1920×1080, 60fps if possible
-- [ ] Do one dry run of the full 2m30s flow before recording
+### Step 4: Kiro Architecture and Wrap Up (1:35 - 2:05)
+**Action on screen**: 
+Close the side panel by clicking the X (or show your code editor with the `.kiro` folder for 5 seconds).
 
-## Key Interaction Timing
-| Timestamp | Action |
-|-----------|--------|
-| 0:30 | Switch to browser -  graph is rotating |
-| 0:45 | Hover a zombie node (tooltip appears) |
-| 0:58 | Drag orbit the graph |
-| 1:05 | Click Zombie Only filter |
-| 1:10 | Click `OldPaymentProcessor.js` node |
-| 1:25 | Click Summon Seance Swarm button |
-| 1:50 | Wait for PR Branch Ready card |
-| 1:55 | Switch to Kiro showing `.kiro/` |
-| 2:25 | Closing words |
+**What to say**:
+> "Everything in PHANTASM is powered by Kiro.
+> 
+> We use **Kiro specs** to direct each agent task, **Kiro steering** to keep our coding standards tight, and **Kiro hooks** to stop any bugs before they happen.
+> 
+> PHANTASM turns scary legacy debt into clean, production-ready code in seconds.
+> 
+> Thank you so much for watching, and happy Kiroween!"
+
+---
+
+## Quick Cheat Sheet (Keep this on your phone while recording)
+
+If you prefer not to read word-for-word, just hit these 4 points naturally:
+
+1. **Intro (0:00 - 0:25)**: "I am Ju-Nine. PHANTASM finds abandoned zombie code in projects and brings it back to life."
+2. **3D Map (0:25 - 0:55)**: "Green is healthy, yellow is decaying, red is zombie. We can rotate in 3D and filter by zombie."
+3. **The Fix (0:55 - 1:35)**: "Click the red Payment Processor. Click 'Summon Seance Swarm'. The AI writes tests and generates a ready-to-merge PR branch."
+4. **Kiro & Finish (1:35 - 2:05)**: "Built natively on Kiro specs, steering, and hooks. Thank you and happy Kiroween!"
+
+---
+
+## 3 Quick Tips for Recording
+1. **Speak at your normal relaxed pace**: You have 3 full minutes on Devpost, and this script only takes about 2 minutes. There is no rush!
+2. **If you make a small mistake**: Just pause for 2 seconds, take a breath, repeat that one sentence, and keep going.
+3. **Audio is key**: Make sure your mic is close to you and background noise is quiet.
