@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd apps/web && npm install && npm run build",
-  "outputDirectory": "apps/web/dist",
-  "framework": "vite"
+  "buildCommand": "if [ -d 'apps/web' ]; then npm install --prefix apps/web && npm --prefix apps/web run build && cp -r apps/web/dist ./dist; else npm run build; fi",
+  "outputDirectory": "dist"
 }
