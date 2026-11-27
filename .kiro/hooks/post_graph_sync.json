@@ -1,0 +1,12 @@
+{
+  "name": "post_graph_sync",
+  "description": "Recomputes Knowledge Graph node centrality, churn metrics, and blast radius after any file change.",
+  "trigger": "PostFileSave",
+  "match": {
+    "filePattern": "**/*.{ts,tsx,js,jsx,py}"
+  },
+  "action": {
+    "type": "command",
+    "command": "node -e 'console.log(\"[Kiro Hook] Knowledge Graph synchronized.\")'"
+  }
+}

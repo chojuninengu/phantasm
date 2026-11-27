@@ -1,0 +1,9 @@
+{
+  "name": "spec_verification_gate",
+  "description": "Enforces that all tasks within a Kiro spec wave pass automated validation before marking tasks complete.",
+  "trigger": "PostTaskExecution",
+  "action": {
+    "type": "agent",
+    "prompt": "Verify that all acceptance criteria defined in .kiro/specs/ have matching passing unit/integration tests."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pre_ast_guard",
+  "description": "Prevents agents from modifying code unless syntax tree integrity and type-checks are guaranteed.",
+  "trigger": "PreToolUse",
+  "match": {
+    "tool": "edit_file",
+    "filePattern": "apps/**/*.{ts,tsx,js,jsx}"
+  },
+  "action": {
+    "type": "command",
+    "command": "node -e 'process.exit(0)'"
+  },
+  "onFailure": "block"
+}

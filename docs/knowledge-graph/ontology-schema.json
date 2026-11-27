@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PhantasmOntologySchema",
+  "description": "Ontological schema for codebase architecture, AST symbols, Git history, and intent artifacts.",
+  "type": "object",
+  "definitions": {
+    "NodeTypes": {
+      "enum": [
+        "CodeSymbol",
+        "Module",
+        "Author",
+        "GitCommit",
+        "IntentArtifact",
+        "HealthMetric"
+      ]
+    },
+    "EdgeTypes": {
+      "enum": [
+        "CALLS",
+        "IMPORTS",
+        "INHERITS",
+        "AUTHORED_BY",
+        "MODIFIED_IN",
+        "VIOLATES_SPEC",
+        "CO_CHANGES_WITH",
+        "DECAYS_FROM"
+      ]
+    }
+  },
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "$ref": "#/definitions/NodeTypes" },
+          "label": { "type": "string" },
+          "healthScore": { "type": "number", "minimum": 0, "maximum": 100 },
+          "churnScore": { "type": "number" },
+          "isZombie": { "type": "boolean" },
+          "metadata": { "type": "object" }
+        },
+        "required": ["id", "type", "label"]
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "type": { "$ref": "#/definitions/EdgeTypes" },
+          "weight": { "type": "number" }
+        },
+        "required": ["source", "target", "type"]
+      }
+    }
+  }
+}

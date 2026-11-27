@@ -1,0 +1,34 @@
+graph TD
+    subgraph ClientLayer["Frontend Presentation Layer"]
+        UI["3D WebGL Canvas (Three.js)"]
+        HUD["Terminal HUD and Seance Log"]
+    end
+
+    subgraph OrchestrationLayer["Agentic Seance Swarm (Kiro MCP)"]
+        Historian["The Historian Agent (Git DAG)"]
+        Crypto["The Cryptographer Agent (AST Parser)"]
+        Mortician["The Mortician Agent (Dead Code Reachability)"]
+        Suture["The Suture Engine (PR Synthesizer)"]
+    end
+
+    subgraph KnowledgeGraphLayer["Forensic Knowledge Graph"]
+        ASTNodes["Code Symbols and AST Interfaces"]
+        GitNodes["Commit History and Author Churn"]
+        ADRNodes["ADR Intent and Spec Artifacts"]
+    end
+
+    subgraph EnforcementLayer["Kiro Guardrails"]
+        PreHook["Pre-AST Mutation Hook"]
+        WaveExec["Multi-Wave Spec Execution"]
+        PostHook["Spec Verification Gate Hook"]
+    end
+
+    UI -->|Inspect Node| OrchestrationLayer
+    Historian --> GitNodes
+    Crypto --> ASTNodes
+    Mortician --> ASTNodes
+    Suture --> ADRNodes
+    Suture --> PreHook
+    PreHook --> WaveExec
+    WaveExec --> PostHook
+    PostHook -->|Verified Refactor PR| UI
