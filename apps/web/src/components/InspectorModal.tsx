@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { GraphNode } from "../data/mockGraph";
 import {
   X,
@@ -20,12 +20,19 @@ export const InspectorModal: React.FC<InspectorModalProps> = ({ node, onClose })
   const [isSeanceRunning, setIsSeanceRunning] = useState(false);
   const [seanceLogs, setSeanceLogs] = useState<string[]>([]);
   const [isCompleted, setIsCompleted] = useState(false);
+  const timeoutsRef = useRef<number[]>([]);
 
   // Reset seance state whenever the selected node changes
   useEffect(() => {
     setIsSeanceRunning(false);
     setSeanceLogs([]);
     setIsCompleted(false);
+    timeoutsRef.current.forEach((t) => clearTimeout(t));
+    timeoutsRef.current = [];
+    return () => {
+      timeoutsRef.current.forEach((t) => clearTimeout(t));
+      timeoutsRef.current = [];
+    };
   }, [node?.id]);
 
   // Escape key closes the panel
@@ -51,6 +58,8 @@ export const InspectorModal: React.FC<InspectorModalProps> = ({ node, onClose })
     setIsSeanceRunning(true);
     setSeanceLogs([]);
     setIsCompleted(false);
+    timeoutsRef.current.forEach((t) => clearTimeout(t));
+    timeoutsRef.current = [];
 
     const steps = [
       `[Historian Agent] Mining Git commit DAG... Detected last author: ${node.author}`,
@@ -65,13 +74,14 @@ export const InspectorModal: React.FC<InspectorModalProps> = ({ node, onClose })
     ];
 
     steps.forEach((step, index) => {
-      setTimeout(() => {
+      const timeoutId = window.setTimeout(() => {
         setSeanceLogs((prev) => [...prev, step]);
         if (index === steps.length - 1) {
           setIsSeanceRunning(false);
           setIsCompleted(true);
         }
       }, (index + 1) * 600);
+      timeoutsRef.current.push(timeoutId);
     });
   };
 

@@ -31,8 +31,8 @@ hackathons/02-kiroween-2026/
 │       ├── presentation-deck.md
 │       └── devpost-submission.md
 ├── apps/
-│   ├── web/                       # Next.js 15 3D Web UI
-│   └── api/                       # Graph Analysis & Forensic Agent Engine
+│   ├── web/                       # Vite + React 18 + Three.js 3D Web UI
+│   └── api/                       # Express stub: graph analysis + SSE agent stream
 ├── docker-compose.yml             # Single command full-stack runner
 └── README.md
 ```

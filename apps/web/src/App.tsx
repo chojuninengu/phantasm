@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { INITIAL_NODES, INITIAL_EDGES, GraphNode } from "./data/mockGraph";
 import { GraphCanvas } from "./components/GraphCanvas";
 import { InspectorModal } from "./components/InspectorModal";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Skull, Layers, Sparkles, BookOpen } from "lucide-react";
 
 export const App: React.FC = () => {
@@ -10,23 +11,31 @@ export const App: React.FC = () => {
   const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
   const [filter, setFilter] = useState<"all" | "zombie" | "core">("all");
 
-  const filteredNodes = nodes.filter((n) => {
-    if (filter === "zombie") return n.type === "zombie";
-    if (filter === "core") return n.type === "core" || n.type === "service";
-    return true;
-  });
+  const filteredNodes = useMemo(() => {
+    return nodes.filter((n) => {
+      if (filter === "zombie") return n.type === "zombie";
+      if (filter === "core") return n.type === "core" || n.type === "service";
+      return true;
+    });
+  }, [nodes, filter]);
 
   // Only pass edges where both endpoints exist in the current filtered set
-  const filteredNodeIds = new Set(filteredNodes.map((n) => n.id));
-  const filteredEdges = edges.filter(
-    (e) => filteredNodeIds.has(e.source) && filteredNodeIds.has(e.target)
+  const filteredEdges = useMemo(() => {
+    const filteredNodeIds = new Set(filteredNodes.map((n) => n.id));
+    return edges.filter(
+      (e) => filteredNodeIds.has(e.source) && filteredNodeIds.has(e.target)
+    );
+  }, [edges, filteredNodes]);
+
+  const zombieCount = useMemo(() => nodes.filter((n) => n.type === "zombie").length, [nodes]);
+  const avgHealth = useMemo(
+    () => Math.round(nodes.reduce((acc, n) => acc + n.health, 0) / nodes.length),
+    [nodes]
   );
 
-  const zombieCount = nodes.filter((n) => n.type === "zombie").length;
-  const avgHealth = Math.round(nodes.reduce((acc, n) => acc + n.health, 0) / nodes.length);
-
   return (
-    <div className="relative w-screen h-screen bg-[#090a0f] text-slate-100 flex flex-col overflow-hidden">
+    <ErrorBoundary>
+      <div className="relative w-screen h-screen bg-[#090a0f] text-slate-100 flex flex-col overflow-hidden">
       {/* Top HUD Header */}
       <header className="absolute top-0 left-0 right-0 z-40 p-4 flex items-center justify-between glass-panel border-b border-white/5 pointer-events-auto">
         <div className="flex items-center gap-3">
@@ -133,5 +142,6 @@ export const App: React.FC = () => {
       {/* Side Inspector Modal */}
       <InspectorModal node={selectedNode} onClose={() => setSelectedNode(null)} />
     </div>
-  );
+  </ErrorBoundary>
+);
 };

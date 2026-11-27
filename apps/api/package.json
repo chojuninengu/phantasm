@@ -1,0 +1,20 @@
+{
+  "name": "phantasm-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PHANTASM Forensic Graph Analysis Engine -  AST extraction, Git DAG mining, and agent orchestration stub.",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "typescript": "^5.6.3"
+  }
+}

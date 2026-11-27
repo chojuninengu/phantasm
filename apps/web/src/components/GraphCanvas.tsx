@@ -148,7 +148,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
       return { meshes: Array.from(nodeObjects.values()), clientX: e.clientX, clientY: e.clientY };
     };
 
-    // Click — select node
+    // Click -  select node
     const handleClick = (e: MouseEvent) => {
       // Ignore if the user just finished dragging
       if (isDraggingRef.current) return;
@@ -214,10 +214,12 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
 
     // Animation loop
     let animationId: number;
+    let isDisposed = false;
     const clock = new THREE.Clock();
     const AUTO_ROTATE_SPEED = 0.05;
 
     const animate = () => {
+      if (isDisposed) return;
       animationId = requestAnimationFrame(animate);
       const delta = clock.getElapsedTime();
 
@@ -244,12 +246,13 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     window.addEventListener("resize", handleResize);
 
     return () => {
+      isDisposed = true;
+      cancelAnimationFrame(animationId);
       renderer.domElement.removeEventListener("click", handleClick);
       renderer.domElement.removeEventListener("mousemove", handleMouseMove);
       renderer.domElement.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationId);
       renderer.dispose();
       mount.innerHTML = "";
       nodeObjectsRef.current = new Map();
@@ -257,10 +260,12 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     };
   }, [nodes, edges]);
 
-  // ── Effect 2: selection highlight — no scene rebuild ─────────────────────
+  // ── Effect 2: selection highlight -  no scene rebuild ─────────────────────
   useEffect(() => {
     nodeObjectsRef.current.forEach((mesh, id) => {
+      if (!mesh) return;
       const mat = mesh.material as THREE.MeshStandardMaterial;
+      if (!mat) return;
       const isSelected = selectedNode?.id === id;
       mat.emissiveIntensity = isSelected ? 0.9 : 0.4;
       mesh.scale.setScalar(isSelected ? 1.35 : 1.0);
