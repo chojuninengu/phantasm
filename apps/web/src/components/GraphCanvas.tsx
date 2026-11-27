@@ -29,7 +29,8 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
   const nodeObjectsRef = useRef<Map<string, THREE.Mesh>>(new Map());
   const nodeBaseColorsRef = useRef<Map<string, number>>(new Map());
 
-  // Orbit drag state — stored in refs so the animation loop always reads current values
+  // Orbit drag state - stored in refs so the animation loop always reads current values
+  const isMouseDownRef = useRef(false);
   const isDraggingRef = useRef(false);
   const prevMouseRef = useRef({ x: 0, y: 0 });
   const orbitRef = useRef({ yaw: 0, pitch: 0 });
@@ -159,17 +160,22 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
       }
     };
 
-    // Hover — show tooltip
+    // Hover and orbit drag handler
     const handleMouseMove = (e: MouseEvent) => {
-      // Orbit drag
-      if (isDraggingRef.current) {
+      // Orbit drag: ONLY when mouse button is actively held down
+      if (isMouseDownRef.current && (e.buttons & 1) === 1) {
         const dx = e.clientX - prevMouseRef.current.x;
         const dy = e.clientY - prevMouseRef.current.y;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+          isDraggingRef.current = true;
+        }
         orbitRef.current.yaw += dx * 0.005;
         orbitRef.current.pitch = Math.max(-0.6, Math.min(0.6, orbitRef.current.pitch + dy * 0.005));
         prevMouseRef.current = { x: e.clientX, y: e.clientY };
         return;
       }
+
+      isDraggingRef.current = false;
 
       const { meshes, clientX, clientY } = getMeshesAndPos(e);
       const intersects = raycaster.intersectObjects(meshes);
@@ -184,31 +190,27 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     };
 
     const handleMouseDown = (e: MouseEvent) => {
+      if (e.button !== 0) return;
+      isMouseDownRef.current = true;
       isDraggingRef.current = false;
       prevMouseRef.current = { x: e.clientX, y: e.clientY };
     };
 
-    const handleMouseDrag = (e: MouseEvent) => {
-      const dx = Math.abs(e.clientX - prevMouseRef.current.x);
-      const dy = Math.abs(e.clientY - prevMouseRef.current.y);
-      // Start drag only after a small threshold to distinguish click from drag
-      if (dx > 3 || dy > 3) isDraggingRef.current = true;
-      handleMouseMove(e);
-    };
-
     const handleMouseUp = () => {
-      // Keep isDragging true for a tick so the click handler can check it,
-      // then reset on the next frame
-      requestAnimationFrame(() => { isDraggingRef.current = false; });
+      isMouseDownRef.current = false;
+      requestAnimationFrame(() => {
+        isDraggingRef.current = false;
+      });
     };
 
     renderer.domElement.addEventListener("click", handleClick);
-    renderer.domElement.addEventListener("mousemove", handleMouseDrag);
+    renderer.domElement.addEventListener("mousemove", handleMouseMove);
     renderer.domElement.addEventListener("mousedown", handleMouseDown);
-    renderer.domElement.addEventListener("mouseup", handleMouseUp);
-    renderer.domElement.addEventListener("mouseleave", () =>
-      setTooltip((t) => (t.visible ? { ...t, visible: false } : t))
-    );
+    window.addEventListener("mouseup", handleMouseUp);
+    renderer.domElement.addEventListener("mouseleave", () => {
+      isMouseDownRef.current = false;
+      setTooltip((t) => (t.visible ? { ...t, visible: false } : t));
+    });
 
     // Animation loop
     let animationId: number;
@@ -243,9 +245,9 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
 
     return () => {
       renderer.domElement.removeEventListener("click", handleClick);
-      renderer.domElement.removeEventListener("mousemove", handleMouseDrag);
+      renderer.domElement.removeEventListener("mousemove", handleMouseMove);
       renderer.domElement.removeEventListener("mousedown", handleMouseDown);
-      renderer.domElement.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("mouseup", handleMouseUp);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationId);
       renderer.dispose();
